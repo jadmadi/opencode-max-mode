@@ -12,7 +12,7 @@ commits: 75a2481..9c33608
 
 **What was built** - A single-file OpenCode V2 plugin that registers a
 `best_of_n` tool and a `/max` command. The tool runs 2 to 8 candidate answers in
-parallel through `ctx.generate.text`, asks a judge which is best, and returns
+parallel through `ctx.experimental.generate.text`, asks a judge which is best, and returns
 the winner as tool content. `/max <n>` sets the session default, `/max` shows
 it, and `/max off` clears it. `MAX_MODE_MODEL` overrides the model when the
 session model does not support transient generation.
@@ -29,7 +29,7 @@ matches the code.
 
 1. No plugin hook can replace the main turn's response, so text mode is a tool,
    not an interceptor. The spike is recorded as T0.
-2. `ctx.generate.text` fails on OpenCode Go, so a session on Go could not run the
+2. `ctx.experimental.generate.text` fails on OpenCode Go, so a session on Go could not run the
    tool. `MAX_MODE_MODEL` points the candidates and the judge at a working model.
 3. The test suite read `MAX_MODE_MODEL` from the environment, so the documented
    override made one test fail. The test now clears it.
@@ -50,7 +50,7 @@ A tool runs several candidates and a judge picks one.
 - `/max <n>` sets the default candidate count for the session, `/max` shows it,
   and `/max off` clears it. The cap is 8.
 - The tool input is `{ prompt, candidates? }`. Candidates default to the session
-  setting, or 3. The tool runs `n` parallel `ctx.generate.text` calls, then one
+  setting, or 3. The tool runs `n` parallel `ctx.experimental.generate.text` calls, then one
   judge call, and returns the winning text as tool content.
 - Edit mode is phase two. It would run `n` child sessions with a subagent, take
   their diffs, and judge them. Applying a winner needs a merge step, so it stays

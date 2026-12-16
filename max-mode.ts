@@ -13,7 +13,7 @@
 
 import { Plugin } from "@opencode/plugin"
 
-const VERSION = "2026.10.1"
+const VERSION = "2026.12.0"
 
 const MIN = 2
 const MAX = 8
@@ -100,12 +100,12 @@ async function runBestOfN(ctx: any, sessionID: string, prompt: string, requested
 
   const candidates = clampCandidates(requested) ?? (await storedCandidates(ctx, sessionID)) ?? DEFAULT
   const answers = await mapLimit(candidates, candidates, async () => {
-    const result = await ctx.generate.text({ model: { providerID: model.providerID, id: model.id }, prompt })
+    const result = await ctx.experimental.generate.text({ model: { providerID: model.providerID, id: model.id }, prompt })
     return typeof result?.text === "string" ? result.text.trim() : ""
   })
   if (answers.some((answer) => !answer)) throw new Error("a candidate returned nothing")
 
-  const judged = await ctx.generate.text({
+  const judged = await ctx.experimental.generate.text({
     model: { providerID: model.providerID, id: model.id },
     prompt: judgePrompt(prompt, answers),
   })

@@ -2,6 +2,12 @@
 
 Notable changes to opencode-max-mode. Versions use CalVer (YYYY.MM.MICRO).
 
+## 2026.12.0
+
+- Use `ctx.experimental.generate.text` for candidate and judge calls.
+- Add a Tear model test and `test:tear` script.
+- Verified against OpenCode 2.5.1.
+
 ## 2026.10.1
 
 - Verified against OpenCode 2.1.4. No behavior change.
