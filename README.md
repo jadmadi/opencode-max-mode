@@ -19,9 +19,9 @@ curl -fsSL \
   -o ~/.config/opencode/plugins/max-mode.ts
 ```
 
-For one project, put it in `.opencode/plugins/`. Tested against OpenCode v2.1.4.
+For one project, put it in `.opencode/plugins/`. Tested against OpenCode v2.5.1.
 
-To pin a release, replace `main` in the URL with a tag such as `v2026.10.1`.
+To pin a release, replace `main` in the URL with a tag such as `v2026.12.0`.
 
 ## Use
 
@@ -40,8 +40,8 @@ The cap is 8.
 No plugin hook can replace the main turn's response. The `context` hook only
 edits inputs, and only the `compaction` and `title` hooks may supply a result. So
 best-of-N is a tool the model can call, not an interceptor for the next turn.
-The tool runs `n` parallel `ctx.generate.text` calls, then one judge call, and
-returns the winning text.
+The tool runs `n` parallel `ctx.experimental.generate.text` calls, then one
+judge call, and returns the winning text.
 
 Cost multiplies with the candidate count: `n` calls plus one judge.
 
@@ -59,6 +59,7 @@ MAX_MODE_MODEL=deepseek/deepseek-flash
 
 ```sh
 bun test
+aube run test:tear
 ```
 
 ## Attribution

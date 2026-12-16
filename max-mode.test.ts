@@ -13,11 +13,13 @@ function makeCtx(options: { judge?: string; candidate?: (n: number) => string; m
       remove: async (key: string) => void store.delete(key),
     },
     session: { get: async () => ({ model: options.model === undefined ? { providerID: "p", id: "m" } : options.model }) },
-    generate: {
-      text: async ({ prompt }: any) => {
-        if (String(prompt).includes("Pick the best answer")) return { text: options.judge ?? "WINNER: 2\nREASON: best" }
-        candidateCalls += 1
-        return { text: options.candidate ? options.candidate(candidateCalls) : `answer ${candidateCalls}` }
+    experimental: {
+      generate: {
+        text: async ({ prompt }: any) => {
+          if (String(prompt).includes("Pick the best answer")) return { text: options.judge ?? "WINNER: 2\nREASON: best" }
+          candidateCalls += 1
+          return { text: options.candidate ? options.candidate(candidateCalls) : `answer ${candidateCalls}` }
+        },
       },
     },
     tool: { transform: (callback: any) => callback({ add: (definition: any) => tools.push(definition) }) },
@@ -133,8 +135,8 @@ describe("runBestOfN", () => {
     try {
       const { ctx } = makeCtx()
       const models: any[] = []
-      const original = ctx.generate.text
-      ctx.generate.text = async (input: any) => {
+      const original = ctx.experimental.generate.text
+      ctx.experimental.generate.text = async (input: any) => {
         models.push(input.model)
         return original(input)
       }
